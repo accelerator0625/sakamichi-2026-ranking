@@ -59,14 +59,14 @@ footer{margin-top:30px;color:var(--muted);font-size:11px;line-height:1.7}
   <div class="progress"><div class="bar" id="homeBar"></div></div>
   <div class="actions">
     <button class="primary" id="startBtn">比較をはじめる</button>
-    <button class="secondary" id="continueBtn">続きから再開</button>
+    <button class="primary hidden" id="continueBtn">続きから再開</button>
+    <button class="secondary hidden" id="resetBtn">最初からはじめる</button>
   </div>
   <p class="note">全67曲の予選50回→候補16曲の選抜12回→決勝10曲の5回。合計67回でTOP10を決定します。全比較履歴から対戦相手の強さも考慮して順位を推定します。</p>
   <div class="toolbar">
     <button class="ghost" id="exportBtn">進捗をバックアップ</button>
     <button class="ghost" id="importBtn">バックアップを復元</button>
     <button class="ghost" id="songListBtn">収録曲を確認</button>
-    <button class="ghost" id="resetBtn">最初からやり直す</button>
     <input id="importFile" type="file" accept="application/json" class="hidden">
   </div>
 </section>
@@ -124,7 +124,7 @@ function progress(){return state.history.length;}
 function stageIndex(){return STAGES.findIndex(x=>x.id===state.stage);}
 function stageDone(){return state.stageRound>=STAGES[stageIndex()].rounds;}
 function show(id){["home","compare","done","songs"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
-function updateHome(){const p=progress();$("songCount").textContent=SONGS.length;$("targetCount").textContent="67";$("homeProgress").textContent=`${p} / 67`;$("homeBar").style.width=Math.min(100,p/67*100)+"%";$("continueBtn").textContent=p?"続きから再開":"比較をはじめる";}
+function updateHome(){const p=progress();$("songCount").textContent=SONGS.length;$("targetCount").textContent="67";$("homeProgress").textContent=`${p} / 67`;$("homeBar").style.width=Math.min(100,p/67*100)+"%";$("startBtn").classList.toggle("hidden",p>0);$("continueBtn").classList.toggle("hidden",p===0);$("resetBtn").classList.toggle("hidden",p===0); }
 function rankSongs(songs=state.songs){return [...songs].sort((a,b)=>b.theta-a.theta);}
 function fitPreferenceModel(){
   // Refit all 67 songs together from the complete four-way choice history (multinomial logit / Plackett-Luce choice model).
