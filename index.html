@@ -49,11 +49,11 @@ footer{margin-top:30px;color:var(--muted);font-size:11px;line-height:1.7}
 <section id="home" class="panel">
   <div class="brand">YOUR PERSONAL MUSIC RANKING</div>
   <h1>2026 坂道楽曲<br>好き度ランキング</h1>
-  <p class="sub">4曲を見比べて、一番好きな1曲を選ぶだけ。<br>最後までランキングは表示されません。</p>
+  <p class="sub">4曲を見比べて、一番好きな1曲を選ぶだけ。<br>予選・候補選抜・決勝の3ステージでTOP5を決めます。</p>
   <div class="stats">
     <div class="stat"><b id="songCount">67</b><span>登録楽曲</span></div>
     <div class="stat"><b>4曲</b><span>1回の比較</span></div>
-    <div class="stat"><b id="targetCount">252</b><span>目安の比較回数</span></div>
+    <div class="stat"><b id="targetCount">67</b><span>基本の比較回数</span></div>
   </div>
   <div class="progress-head"><span>あなたの進捗</span><strong id="homeProgress">0 / 252</strong></div>
   <div class="progress"><div class="bar" id="homeBar"></div></div>
@@ -61,7 +61,7 @@ footer{margin-top:30px;color:var(--muted);font-size:11px;line-height:1.7}
     <button class="primary" id="startBtn">比較をはじめる</button>
     <button class="secondary" id="continueBtn">続きから再開</button>
   </div>
-  <p class="note">各曲が最低15回ずつ比較に登場したら完了。曲数によって総比較回数は自動調整されます。途中経過の順位・スコアは非表示です。</p>
+  <p class="note">全67曲の予選51回→候補16曲の選抜12回→決勝8曲の4回。基本67回でTOP5を決定します。順位は全ステージの選択結果を統合して推定します。</p>
   <div class="toolbar">
     <button class="ghost" id="exportBtn">進捗をバックアップ</button>
     <button class="ghost" id="importBtn">バックアップを復元</button>
@@ -85,11 +85,11 @@ footer{margin-top:30px;color:var(--muted);font-size:11px;line-height:1.7}
 <section id="done" class="panel hidden">
   <div class="brand">RANKING UNLOCKED</div>
   <h1>おつかれさま！<br>ランキング完成！</h1>
-  <p class="sub">全楽曲が最低15回の比較に登場しました。選択結果から推定した好き度ランキングです。</p>
+  <p class="sub">予選・候補選抜・決勝の選択結果を統合した、あなたのTOP5推定ランキングです。</p>
   <div class="stats">
-    <div class="stat"><b id="doneSongs">67</b><span>評価した楽曲</span></div>
+    <div class="stat"><b id="doneSongs">5</b><span>最終ランキング</span></div>
     <div class="stat"><b id="doneRounds">252</b><span>比較回数</span></div>
-    <div class="stat"><b>完了</b><span>ステータス</span></div>
+    <div class="stat"><b>TOP 5</b><span>最終結果</span></div>
   </div>
   <div id="ranking"></div>
   <div class="actions"><button class="primary" id="downloadRankingBtn">ランキングをCSV出力</button><button class="secondary" id="doneExportBtn">進捗を保存</button></div>
@@ -106,138 +106,107 @@ footer{margin-top:30px;color:var(--muted);font-size:11px;line-height:1.7}
 </div>
 <script>
 const SONGS = [{"song_id": "S26-001", "group": "乃木坂46", "song_title": "My respect", "release_date": "2026-01-14", "release_type": "アルバム", "release_title": "5th Album「My respect」", "track_role": "アルバム新曲・表題曲", "first_release_year": "2026"}, {"song_id": "S26-002", "group": "乃木坂46", "song_title": "全力ラップタイム", "release_date": "2026-01-14", "release_type": "アルバム", "release_title": "5th Album「My respect」", "track_role": "アルバム新曲・6期生曲", "first_release_year": "2026"}, {"song_id": "S26-003", "group": "乃木坂46", "song_title": "世界はここにある", "release_date": "2026-01-14", "release_type": "アルバム", "release_title": "5th Album「My respect」", "track_role": "アルバム新曲・3期生曲", "first_release_year": "2026"}, {"song_id": "S26-004", "group": "乃木坂46", "song_title": "Fake Doctor", "release_date": "2026-01-14", "release_type": "アルバム", "release_title": "5th Album「My respect」", "track_role": "アルバム新曲・4期生曲", "first_release_year": "2026"}, {"song_id": "S26-005", "group": "乃木坂46", "song_title": "Just a sec.", "release_date": "2026-01-14", "release_type": "アルバム", "release_title": "5th Album「My respect」", "track_role": "アルバム新曲・5期生曲", "first_release_year": "2026"}, {"song_id": "S26-006", "group": "乃木坂46", "song_title": "最後に階段を駆け上がったのはいつだ？", "release_date": "2026-04-08", "release_type": "シングル", "release_title": "41st「最後に階段を駆け上がったのはいつだ？」", "track_role": "表題曲", "first_release_year": "2026"}, {"song_id": "S26-007", "group": "乃木坂46", "song_title": "愛って羨ましい", "release_date": "2026-04-08", "release_type": "シングル", "release_title": "41st「最後に階段を駆け上がったのはいつだ？」", "track_role": "アンダー曲", "first_release_year": "2026"}, {"song_id": "S26-008", "group": "乃木坂46", "song_title": "桜橋を教えてくれた", "release_date": "2026-04-08", "release_type": "シングル", "release_title": "41st「最後に階段を駆け上がったのはいつだ？」", "track_role": "6期生曲", "first_release_year": "2026"}, {"song_id": "S26-009", "group": "乃木坂46", "song_title": "君ばかり", "release_date": "2026-04-08", "release_type": "シングル", "release_title": "41st「最後に階段を駆け上がったのはいつだ？」", "track_role": "カップリング・選抜曲", "first_release_year": "2026"}, {"song_id": "S26-010", "group": "乃木坂46", "song_title": "年齢の境界線", "release_date": "2026-04-08", "release_type": "シングル", "release_title": "41st「最後に階段を駆け上がったのはいつだ？」", "track_role": "ユニット曲", "first_release_year": "2026"}, {"song_id": "S26-011", "group": "乃木坂46", "song_title": "パシフィック・リーグに連れてって", "release_date": "2026-04-08", "release_type": "シングル", "release_title": "41st「最後に階段を駆け上がったのはいつだ？」", "track_role": "ユニット曲", "first_release_year": "2026"}, {"song_id": "S26-012", "group": "乃木坂46", "song_title": "もう一つの太陽", "release_date": "2026-04-08", "release_type": "シングル", "release_title": "41st「最後に階段を駆け上がったのはいつだ？」", "track_role": "ソロ曲", "first_release_year": "2026"}, {"song_id": "S26-013", "group": "乃木坂46", "song_title": "是非に及ばず", "release_date": "2026-07-22", "release_type": "シングル", "release_title": "42nd「是非に及ばず」", "track_role": "表題曲", "first_release_year": "2026"}, {"song_id": "S26-014", "group": "乃木坂46", "song_title": "告白したい病", "release_date": "2026-07-22", "release_type": "シングル", "release_title": "42nd「是非に及ばず」", "track_role": "カップリング・選抜曲", "first_release_year": "2026"}, {"song_id": "S26-015", "group": "乃木坂46", "song_title": "フォルテシモ", "release_date": "2026-07-22", "release_type": "シングル", "release_title": "42nd「是非に及ばず」", "track_role": "アンダー曲", "first_release_year": "2026"}, {"song_id": "S26-016", "group": "乃木坂46", "song_title": "Kissのタイミング", "release_date": "2026-07-22", "release_type": "シングル", "release_title": "42nd「是非に及ばず」", "track_role": "ユニット曲", "first_release_year": "2026"}, {"song_id": "S26-017", "group": "乃木坂46", "song_title": "ひとつ手前のインターチェンジ", "release_date": "2026-07-22", "release_type": "シングル", "release_title": "42nd「是非に及ばず」", "track_role": "ユニット曲", "first_release_year": "2026"}, {"song_id": "S26-018", "group": "乃木坂46", "song_title": "おまえら", "release_date": "2026-07-22", "release_type": "シングル", "release_title": "42nd「是非に及ばず」", "track_role": "ユニット曲", "first_release_year": "2026"}, {"song_id": "S26-019", "group": "乃木坂46", "song_title": "命の色", "release_date": "2026-07-22", "release_type": "シングル", "release_title": "42nd「是非に及ばず」", "track_role": "6期生曲", "first_release_year": "2026"}, {"song_id": "S26-020", "group": "乃木坂46", "song_title": "君ロス", "release_date": "2026-12-02", "release_type": "シングル", "release_title": "43rd「君ロス」", "track_role": "表題曲", "first_release_year": "2026"}, {"song_id": "S26-021", "group": "乃木坂46", "song_title": "一度好きになった人", "release_date": "2026-12-02", "release_type": "シングル", "release_title": "43rd「君ロス」", "track_role": "6期生曲", "first_release_year": "2026"}, {"song_id": "S26-022", "group": "乃木坂46", "song_title": "編集", "release_date": "2026-12-02", "release_type": "シングル", "release_title": "43rd「君ロス」", "track_role": "アンダー曲", "first_release_year": "2026"}, {"song_id": "S26-023", "group": "乃木坂46", "song_title": "不文律", "release_date": "2026-12-02", "release_type": "シングル", "release_title": "43rd「君ロス」", "track_role": "ユニット曲", "first_release_year": "2026"}, {"song_id": "S26-024", "group": "乃木坂46", "song_title": "こんな日曜日に…", "release_date": "2026-12-02", "release_type": "シングル", "release_title": "43rd「君ロス」", "track_role": "ユニット曲", "first_release_year": "2026"}, {"song_id": "S26-025", "group": "乃木坂46", "song_title": "キスのイニシアティブ", "release_date": "2026-12-02", "release_type": "シングル", "release_title": "43rd「君ロス」", "track_role": "ユニット曲", "first_release_year": "2026"}, {"song_id": "S26-026", "group": "乃木坂46", "song_title": "Miss Tiara", "release_date": "2026-12-02", "release_type": "シングル", "release_title": "43rd「君ロス」", "track_role": "ユニット曲", "first_release_year": "2026"}, {"song_id": "S26-027", "group": "櫻坂46", "song_title": "The growing up train", "release_date": "2026-03-11", "release_type": "シングル", "release_title": "14th「The growing up train」", "track_role": "表題曲", "first_release_year": "2026"}, {"song_id": "S26-028", "group": "櫻坂46", "song_title": "光源", "release_date": "2026-03-11", "release_type": "シングル", "release_title": "14th「The growing up train」", "track_role": "共通カップリング", "first_release_year": "2026"}, {"song_id": "S26-029", "group": "櫻坂46", "song_title": "ドライフルーツ", "release_date": "2026-03-11", "release_type": "シングル", "release_title": "14th「The growing up train」", "track_role": "カップリング・TYPE-A", "first_release_year": "2026"}, {"song_id": "S26-030", "group": "櫻坂46", "song_title": "キスが苦い", "release_date": "2026-03-11", "release_type": "シングル", "release_title": "14th「The growing up train」", "track_role": "カップリング・TYPE-B", "first_release_year": "2026"}, {"song_id": "S26-031", "group": "櫻坂46", "song_title": "くらげらしく", "release_date": "2026-03-11", "release_type": "シングル", "release_title": "14th「The growing up train」", "track_role": "カップリング・TYPE-C", "first_release_year": "2026"}, {"song_id": "S26-032", "group": "櫻坂46", "song_title": "僕は向いてない", "release_date": "2026-03-11", "release_type": "シングル", "release_title": "14th「The growing up train」", "track_role": "カップリング・通常盤", "first_release_year": "2026"}, {"song_id": "S26-033", "group": "櫻坂46", "song_title": "Lonesome rabbit", "release_date": "2026-06-10", "release_type": "シングル", "release_title": "15th「Lonesome rabbit / What's “KAZOKU”?」", "track_role": "表題曲", "first_release_year": "2026"}, {"song_id": "S26-034", "group": "櫻坂46", "song_title": "What's “KAZOKU”?", "release_date": "2026-06-10", "release_type": "シングル", "release_title": "15th「Lonesome rabbit / What's “KAZOKU”?」", "track_role": "表題曲", "first_release_year": "2026"}, {"song_id": "S26-035", "group": "櫻坂46", "song_title": "コインランドリー", "release_date": "2026-06-10", "release_type": "シングル", "release_title": "15th「Lonesome rabbit / What's “KAZOKU”?」", "track_role": "カップリング・TYPE-A", "first_release_year": "2026"}, {"song_id": "S26-036", "group": "櫻坂46", "song_title": "We got your back", "release_date": "2026-06-10", "release_type": "シングル", "release_title": "15th「Lonesome rabbit / What's “KAZOKU”?」", "track_role": "カップリング・TYPE-B", "first_release_year": "2026"}, {"song_id": "S26-037", "group": "櫻坂46", "song_title": "狼たちよ", "release_date": "2026-06-10", "release_type": "シングル", "release_title": "15th「Lonesome rabbit / What's “KAZOKU”?」", "track_role": "カップリング・TYPE-C", "first_release_year": "2026"}, {"song_id": "S26-038", "group": "櫻坂46", "song_title": "各駅停車", "release_date": "2026-06-10", "release_type": "シングル", "release_title": "15th「Lonesome rabbit / What's “KAZOKU”?」", "track_role": "カップリング・TYPE-D", "first_release_year": "2026"}, {"song_id": "S26-039", "group": "櫻坂46", "song_title": "恵まれ過ぎて", "release_date": "2026-06-10", "release_type": "シングル", "release_title": "15th「Lonesome rabbit / What's “KAZOKU”?」", "track_role": "カップリング・通常盤", "first_release_year": "2026"}, {"song_id": "S26-040", "group": "櫻坂46", "song_title": "愛MUST BE", "release_date": "2026-10-14", "release_type": "シングル", "release_title": "16th「愛MUST BE」", "track_role": "表題曲", "first_release_year": "2026"}, {"song_id": "S26-041", "group": "櫻坂46", "song_title": "元凶", "release_date": "2026-10-14", "release_type": "シングル", "release_title": "16th「愛MUST BE」", "track_role": "共通カップリング", "first_release_year": "2026"}, {"song_id": "S26-042", "group": "櫻坂46", "song_title": "自称バレエダンサー", "release_date": "2026-10-14", "release_type": "シングル", "release_title": "16th「愛MUST BE」", "track_role": "カップリング・TYPE-A", "first_release_year": "2026"}, {"song_id": "S26-043", "group": "櫻坂46", "song_title": "アベセン", "release_date": "2026-10-14", "release_type": "シングル", "release_title": "16th「愛MUST BE」", "track_role": "カップリング・TYPE-B", "first_release_year": "2026"}, {"song_id": "S26-044", "group": "櫻坂46", "song_title": "1mmも飛ばない鳥", "release_date": "2026-10-14", "release_type": "シングル", "release_title": "16th「愛MUST BE」", "track_role": "カップリング・TYPE-C", "first_release_year": "2026"}, {"song_id": "S26-045", "group": "櫻坂46", "song_title": "あの日の私で", "release_date": "2026-10-14", "release_type": "シングル", "release_title": "16th「愛MUST BE」", "track_role": "カップリング・TYPE-D", "first_release_year": "2026"}, {"song_id": "S26-046", "group": "櫻坂46", "song_title": "I’m the law", "release_date": "2026-10-14", "release_type": "シングル", "release_title": "16th「愛MUST BE」", "track_role": "カップリング・通常盤", "first_release_year": "2026"}, {"song_id": "S26-047", "group": "日向坂46", "song_title": "クリフハンガー", "release_date": "2026-01-28", "release_type": "シングル", "release_title": "16th「クリフハンガー」", "track_role": "表題曲", "first_release_year": "2026"}, {"song_id": "S26-048", "group": "日向坂46", "song_title": "君と生きる", "release_date": "2026-01-28", "release_type": "シングル", "release_title": "16th「クリフハンガー」", "track_role": "共通カップリング・ひなた坂46曲", "first_release_year": "2026"}, {"song_id": "S26-049", "group": "日向坂46", "song_title": "好きになるクレッシェンド", "release_date": "2026-01-28", "release_type": "シングル", "release_title": "16th「クリフハンガー」", "track_role": "カップリング・TYPE-A", "first_release_year": "2026"}, {"song_id": "S26-050", "group": "日向坂46", "song_title": "Surf’s up girl", "release_date": "2026-01-28", "release_type": "シングル", "release_title": "16th「クリフハンガー」", "track_role": "カップリング・TYPE-B", "first_release_year": "2026"}, {"song_id": "S26-051", "group": "日向坂46", "song_title": "涙目の太陽", "release_date": "2026-01-28", "release_type": "シングル", "release_title": "16th「クリフハンガー」", "track_role": "カップリング・TYPE-C", "first_release_year": "2026"}, {"song_id": "S26-052", "group": "日向坂46", "song_title": "恋と慣性の法則", "release_date": "2026-01-28", "release_type": "シングル", "release_title": "16th「クリフハンガー」", "track_role": "カップリング・TYPE-D", "first_release_year": "2026"}, {"song_id": "S26-053", "group": "日向坂46", "song_title": "Second Jump", "release_date": "2026-01-28", "release_type": "シングル", "release_title": "16th「クリフハンガー」", "track_role": "カップリング・通常盤", "first_release_year": "2026"}, {"song_id": "S26-054", "group": "日向坂46", "song_title": "Kind of love", "release_date": "2026-05-20", "release_type": "シングル", "release_title": "17th「Kind of love」", "track_role": "表題曲", "first_release_year": "2026"}, {"song_id": "S26-055", "group": "日向坂46", "song_title": "Empty", "release_date": "2026-05-20", "release_type": "シングル", "release_title": "17th「Kind of love」", "track_role": "共通カップリング・ひなた坂46曲", "first_release_year": "2026"}, {"song_id": "S26-056", "group": "日向坂46", "song_title": "円周率", "release_date": "2026-05-20", "release_type": "シングル", "release_title": "17th「Kind of love」", "track_role": "五期生曲", "first_release_year": "2026"}, {"song_id": "S26-057", "group": "日向坂46", "song_title": "心のブランコ", "release_date": "2026-05-20", "release_type": "シングル", "release_title": "17th「Kind of love」", "track_role": "ユニット曲", "first_release_year": "2026"}, {"song_id": "S26-058", "group": "日向坂46", "song_title": "SHUWA SHUWA", "release_date": "2026-05-20", "release_type": "シングル", "release_title": "17th「Kind of love」", "track_role": "ユニット曲", "first_release_year": "2026"}, {"song_id": "S26-059", "group": "日向坂46", "song_title": "サラバ サラバ", "release_date": "2026-05-20", "release_type": "シングル", "release_title": "17th「Kind of love」", "track_role": "三期生曲", "first_release_year": "2026"}, {"song_id": "S26-060", "group": "日向坂46", "song_title": "君にやられた！", "release_date": "2026-05-20", "release_type": "シングル", "release_title": "17th「Kind of love」", "track_role": "カップリング・通常盤", "first_release_year": "2026"}, {"song_id": "S26-061", "group": "日向坂46", "song_title": "イチャイチャ虫", "release_date": "2026-09-30", "release_type": "シングル", "release_title": "18th「イチャイチャ虫」", "track_role": "表題曲", "first_release_year": "2026"}, {"song_id": "S26-062", "group": "日向坂46", "song_title": "風にキンモクセイ", "release_date": "2026-09-30", "release_type": "シングル", "release_title": "18th「イチャイチャ虫」", "track_role": "共通カップリング・ひなた坂46曲", "first_release_year": "2026"}, {"song_id": "S26-063", "group": "日向坂46", "song_title": "それでもいつか", "release_date": "2026-09-30", "release_type": "シングル", "release_title": "18th「イチャイチャ虫」", "track_role": "カップリング・TYPE-A", "first_release_year": "2026"}, {"song_id": "S26-064", "group": "日向坂46", "song_title": "ピンクのコスモス", "release_date": "2026-09-30", "release_type": "シングル", "release_title": "18th「イチャイチャ虫」", "track_role": "カップリング・TYPE-B", "first_release_year": "2026"}, {"song_id": "S26-065", "group": "日向坂46", "song_title": "イントロ", "release_date": "2026-09-30", "release_type": "シングル", "release_title": "18th「イチャイチャ虫」", "track_role": "カップリング・TYPE-C", "first_release_year": "2026"}, {"song_id": "S26-066", "group": "日向坂46", "song_title": "クリスマスカウントダウン", "release_date": "2026-09-30", "release_type": "シングル", "release_title": "18th「イチャイチャ虫」", "track_role": "カップリング・TYPE-D", "first_release_year": "2026"}, {"song_id": "S26-067", "group": "日向坂46", "song_title": "僕はAnytime", "release_date": "2026-09-30", "release_type": "シングル", "release_title": "18th「イチャイチャ虫」", "track_role": "カップリング・通常盤", "first_release_year": "2026"}];
-const TARGET = 15;
-const STORAGE_KEY = "sakamichi-song-ranking-2026-v1";
-let state = null;
-let currentSet = [];
-
-const $ = id => document.getElementById(id);
-const groups = ["乃木坂46","櫻坂46","日向坂46"];
-function newState(){
-  return {
-    version:1, songs:SONGS.map(s=>({...s, appearances:0, theta:0})),
-    history:[], round:0, currentSet:[], completed:false
-  };
-}
-function totalTarget(){ return Math.ceil(SONGS.length*TARGET/4); }
-function load(){
-  try{
-    const raw=window.localStorage ? window.localStorage.getItem(STORAGE_KEY) : null;
-    if(!raw) return newState();
-    const saved=JSON.parse(raw);
-    if(saved.version!==1 || !Array.isArray(saved.songs) || saved.songs.length!==SONGS.length) return newState();
-    const ids=new Set(saved.songs.map(s=>s.song_id));
-    if(SONGS.some(s=>!ids.has(s.song_id))) return newState();
-    return saved;
-  }catch(e){return newState();}
-}
-function save(){
-  try{
-    if(window.localStorage) window.localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
-  }catch(e){
-    // Some mobile browsers restrict storage for locally opened HTML files.
-    // The comparison remains usable in memory; the user can export a backup.
-  }
-}
-function done(){return state.songs.every(s=>s.appearances>=TARGET);}
+const STORAGE_KEY = "sakamichi-song-ranking-2026-top5-v2";
+const STAGES = [
+  {id:"qualifier",name:"予選",rounds:51,description:"全67曲から候補を探しています"},
+  {id:"selection",name:"候補選抜",rounds:12,description:"候補16曲から決勝進出曲を選んでいます"},
+  {id:"final",name:"決勝",rounds:4,description:"決勝8曲からTOP5を決めています"}
+];
+let state=null;
+const $=id=>document.getElementById(id);
+function shuffle(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
+function newSongState(){return SONGS.map(s=>({...s,appearances:0,theta:0}));}
+function newState(){return {version:2,songs:newSongState(),history:[],stage:"qualifier",stageRound:0,stageSets:{},currentSet:[],completed:false,finalists:[],semifinalists:[]};}
+function load(){try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return newState();const x=JSON.parse(raw);if(x.version!==2||!Array.isArray(x.songs)||!Array.isArray(x.history))return newState();return x;}catch(e){return newState();}}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}}
+function totalTarget(){return 67;}
 function progress(){return state.history.length;}
+function stageIndex(){return STAGES.findIndex(x=>x.id===state.stage);}
+function stageDone(){return state.stageRound>=STAGES[stageIndex()].rounds;}
 function show(id){["home","compare","done","songs"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
-function updateHome(){
-  const total=totalTarget(), p=progress();
-  $("songCount").textContent=SONGS.length;
-  $("targetCount").textContent=total;
-  $("homeProgress").textContent=`${p} / ${total}`;
-  $("homeBar").style.width=Math.min(100,p/total*100)+"%";
-  $("continueBtn").textContent=p?"続きから再開":"比較をはじめる";
+function updateHome(){const p=progress();$("songCount").textContent=SONGS.length;$("targetCount").textContent="67";$("homeProgress").textContent=`${p} / 67`;$("homeBar").style.width=Math.min(100,p/67*100)+"%";$("continueBtn").textContent=p?"続きから再開":"比較をはじめる";}
+function rankSongs(songs=state.songs){return [...songs].sort((a,b)=>b.theta-a.theta);}
+function chooseCandidates(){
+  const ranked=rankSongs();
+  const top12=ranked.slice(0,12);
+  // Cutline protection: add four songs immediately around the cutoff, rather than relying on a hard top-16 cutoff.
+  const rescue=ranked.slice(12,20).sort((a,b)=>Math.abs(a.theta-top12[11].theta)-Math.abs(b.theta-top12[11].theta)).slice(0,4);
+  return shuffle([...top12,...rescue].map(s=>s.song_id));
 }
-function nextSet(){
-  const pool=[...state.songs].sort((a,b)=>a.appearances-b.appearances || (Math.random()-.5));
-  const chosen=pool.slice(0,4);
-  if(chosen.length<4) return [];
-  return chosen.map(s=>s.song_id);
+function makeBalancedSets(ids,rounds,targetCounts){
+  const targets=typeof targetCounts==="number"?Object.fromEntries(ids.map(id=>[id,targetCounts])):targetCounts;
+  const remaining={...targets};const pairCounts={};const sets=[];
+  for(let r=0;r<rounds;r++){
+    // Pick the four songs with the most remaining required appearances; randomize ties.
+    const pool=shuffle(ids.filter(id=>remaining[id]>0)).sort((a,b)=>remaining[b]-remaining[a]);
+    const set=pool.slice(0,4);
+    if(set.length!==4)throw new Error("比較セットを作成できませんでした");
+    set.forEach(id=>remaining[id]--);
+    for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){const k=[set[i],set[j]].sort().join("~");pairCounts[k]=(pairCounts[k]||0)+1;}
+    sets.push(set);
+  }
+  if(ids.some(id=>remaining[id]!==0))throw new Error("比較回数の割り当てに失敗しました");
+  return sets;
+}
+function prepareStage(){
+  if(state.stage==="qualifier"){const ids=state.songs.map(s=>s.song_id);const targets=Object.fromEntries(ids.map(id=>[id,3]));shuffle(ids).slice(0,3).forEach(id=>targets[id]=4);state.stageSets.qualifier=makeBalancedSets(ids,51,targets);}
+  if(state.stage==="selection")state.stageSets.selection=makeBalancedSets(state.semifinalists,12,3);
+  if(state.stage==="final"){
+    const ids=state.finalists.slice();
+    // Four rounds, each finalist appears exactly twice. The two partitions are shuffled to avoid fixed slot bias.
+    const a=shuffle(ids),b=shuffle(ids);state.stageSets.final=[a.slice(0,4),a.slice(4,8),b.slice(0,4),b.slice(4,8)];
+  }
+  state.stageRound=0;state.currentSet=state.stageSets[state.stage][0];save();
+}
+function advanceStage(){
+  if(state.stage==="qualifier"){state.semifinalists=chooseCandidates();state.stage="selection";prepareStage();return;}
+  if(state.stage==="selection"){state.finalists=rankSongs(state.songs.filter(s=>state.semifinalists.includes(s.song_id))).slice(0,8).map(s=>s.song_id);state.stage="final";prepareStage();return;}
+  state.completed=true;state.currentSet=[];save();renderRanking();show("done");
 }
 function renderSet(){
-  const set=state.currentSet.map(id=>state.songs.find(s=>s.song_id===id));
-  $("roundTag").textContent=`ROUND ${state.history.length+1}`;
-  $("progressText").textContent=`${progress()} / ${totalTarget()}`;
-  $("progressBar").style.width=Math.min(100,progress()/totalTarget()*100)+"%";
-  $("appearanceHint").textContent="ランキングは完了まで非公開";
+  const set=state.currentSet.map(id=>state.songs.find(s=>s.song_id===id));const stage=STAGES[stageIndex()];
+  $("roundTag").textContent=`${stage.name} ${state.stageRound+1}/${stage.rounds}`;
+  $("progressText").textContent=`${progress()} / 67`;
+  $("progressBar").style.width=Math.min(100,progress()/67*100)+"%";
+  $("appearanceHint").textContent=stage.description;
   $("choices").innerHTML="";
-  set.forEach((s,i)=>{
-    const b=document.createElement("button");b.className="song";
-    b.innerHTML=`<div class="group">${s.group}</div><div class="name">${esc(s.song_title)}</div><div class="meta">${esc(s.release_title)}<br>${esc(s.track_role)}</div>`;
-    b.addEventListener("click",()=>choose(s.song_id));
-    $("choices").appendChild(b);
-  });
+  set.forEach(s=>{const b=document.createElement("button");b.className="song";b.innerHTML=`<div class="group">${s.group}</div><div class="name">${esc(s.song_title)}</div><div class="meta">${esc(s.release_title)}<br>${esc(s.track_role)}</div>`;b.addEventListener("click",()=>choose(s.song_id));$("choices").appendChild(b);});
 }
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function updateScores(candidates,winnerId,stage){
+  // Online Plackett-Luce-style gradient update. Later stages get more weight, but all earlier evidence remains.
+  const weight=stage==="qualifier"?0.65:stage==="selection"?1.0:1.35;
+  const exps=candidates.map(s=>Math.exp(Math.max(-8,Math.min(8,s.theta))));const sum=exps.reduce((a,b)=>a+b,0);const probs=exps.map(x=>x/sum);const lr=0.32*weight;
+  candidates.forEach((s,i)=>{s.theta+=lr*((s.song_id===winnerId?1:0)-probs[i]);s.appearances++;});
+}
 function choose(winnerId){
-  const candidates=state.currentSet.map(id=>state.songs.find(s=>s.song_id===id));
-  const winner=candidates.find(s=>s.song_id===winnerId);
-  const exps=candidates.map(s=>Math.exp(Math.max(-8,Math.min(8,s.theta))));
-  const sum=exps.reduce((a,b)=>a+b,0);
-  const probs=exps.map(x=>x/sum);
-  const lr=0.28;
-  candidates.forEach((s,i)=>{
-    const observed=s.song_id===winnerId?1:0;
-    s.theta += lr*(observed-probs[i]);
-    s.appearances++;
-  });
-  state.history.push({round:state.history.length+1,choices:state.currentSet.slice(),winner:winnerId,at:new Date().toISOString()});
-  state.currentSet=[];
-  state.completed=done();
-  save();
-  if(state.completed){renderRanking();show("done");}
-  else{state.currentSet=nextSet();save();renderSet();}
+  const stage=state.stage;const candidates=state.currentSet.map(id=>state.songs.find(s=>s.song_id===id));
+  updateScores(candidates,winnerId,stage);
+  state.history.push({round:state.history.length+1,stage,stageRound:state.stageRound+1,choices:state.currentSet.slice(),winner:winnerId,at:new Date().toISOString()});
+  state.stageRound++;state.currentSet=[];
+  if(stageDone())advanceStage();else{state.currentSet=state.stageSets[state.stage][state.stageRound];save();renderSet();}
 }
 function renderRanking(){
-  const ranked=[...state.songs].sort((a,b)=>b.theta-a.theta);
-  $("doneSongs").textContent=ranked.length;$("doneRounds").textContent=state.history.length;
-  $("ranking").innerHTML=ranked.map((s,i)=>`<div class="rankrow"><div class="ranknum">${i+1}</div><div><div class="rankname">${esc(s.song_title)}</div><div class="rankmeta">${esc(s.group)} · ${esc(s.release_title)}</div></div><div class="score">${(1000+s.theta*100).toFixed(1)}</div></div>`).join("");
+  const top=rankSongs(state.songs.filter(s=>state.finalists.includes(s.song_id))).slice(0,5);
+  $("doneSongs").textContent="5";$("doneRounds").textContent=state.history.length;
+  $("ranking").innerHTML=top.map((s,i)=>`<div class="rankrow"><div class="ranknum">${i+1}</div><div><div class="rankname">${esc(s.song_title)}</div><div class="rankmeta">${esc(s.group)} · ${esc(s.release_title)}</div></div><div class="score">${(1000+s.theta*100).toFixed(1)}</div></div>`).join("");
 }
-function start(){
-  if(done()){renderRanking();show("done");return;}
-  if(!state.currentSet || state.currentSet.length!==4){state.currentSet=nextSet();save();}
-  renderSet();show("compare");
-}
+function start(){if(state.completed){renderRanking();show("done");return;}if(!state.currentSet.length){if(!state.stageSets[state.stage])prepareStage();else state.currentSet=state.stageSets[state.stage][state.stageRound];save();}renderSet();show("compare");}
 function csvEscape(v){return '"'+String(v??"").replace(/"/g,'""')+'"';}
-function download(name,content,type){
-  const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-function exportState(){download("sakamichi_ranking_2026_backup.json",JSON.stringify(state,null,2),"application/json");}
-function importState(file){
-  const reader=new FileReader();reader.onload=()=>{
-    try{const obj=JSON.parse(reader.result);if(obj.version!==1||!Array.isArray(obj.songs)||obj.songs.length!==SONGS.length)throw new Error();
-      const ids=new Set(obj.songs.map(s=>s.song_id));if(SONGS.some(s=>!ids.has(s.song_id)))throw new Error();
-      state=obj;save();updateHome();alert("バックアップを復元しました。");if(done()){renderRanking();show("done");}else show("home");
-    }catch(e){alert("このバックアップは読み込めませんでした。");}
-  };reader.readAsText(file);
-}
-function renderSongList(){
-  const g=$("groupFilter").value,q=$("searchSongs").value.trim().toLowerCase();
-  const list=SONGS.filter(s=>(g==="all"||s.group===g)&&(!q||(s.song_title+s.release_title+s.track_role).toLowerCase().includes(q)));
-  $("songRows").innerHTML=list.map(s=>`<div class="row"><div><strong>${esc(s.song_title)}</strong><br><small>${esc(s.group)} · ${esc(s.release_title)}</small></div><small>${esc(s.track_role)}</small></div>`).join("");
-}
+function download(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function exportState(){download("sakamichi_top5_2026_backup.json",JSON.stringify(state,null,2),"application/json");}
+function importState(file){const reader=new FileReader();reader.onload=()=>{try{const obj=JSON.parse(reader.result);if(obj.version!==2||!Array.isArray(obj.songs)||obj.songs.length!==SONGS.length||!Array.isArray(obj.history))throw new Error();state=obj;save();updateHome();alert("バックアップを復元しました。");if(state.completed){renderRanking();show("done");}else show("home");}catch(e){alert("TOP5方式のバックアップではありません。旧方式のバックアップはこのバージョンでは復元できません。");}};reader.readAsText(file);}
+function renderSongList(){const g=$("groupFilter").value,q=$("searchSongs").value.trim().toLowerCase();const list=SONGS.filter(s=>(g==="all"||s.group===g)&&(!q||(s.song_title+s.release_title+s.track_role).toLowerCase().includes(q)));$("songRows").innerHTML=list.map(s=>`<div class="row"><div><strong>${esc(s.song_title)}</strong><br><small>${esc(s.group)} · ${esc(s.release_title)}</small></div><small>${esc(s.track_role)}</small></div>`).join("");}
 $("startBtn").onclick=start;$("continueBtn").onclick=start;
-$("backHomeBtn").onclick=()=>{updateHome();show("home")};$("doneHomeBtn").onclick=()=>{updateHome();show("home")};
+$("backHomeBtn").onclick=()=>{updateHome();show("home");};$("doneHomeBtn").onclick=()=>{updateHome();show("home");};
 $("exportBtn").onclick=exportState;$("doneExportBtn").onclick=exportState;
 $("importBtn").onclick=()=>$("importFile").click();$("importFile").onchange=e=>{if(e.target.files[0])importState(e.target.files[0]);e.target.value="";};
-$("resetBtn").onclick=()=>{if(confirm("これまでの比較履歴をすべて削除して最初からやり直しますか？")){state=newState();save();updateHome();show("home");}};
-$("songListBtn").onclick=()=>{renderSongList();show("songs")};$("songsHomeBtn").onclick=()=>{updateHome();show("home")};
+$("resetBtn").onclick=()=>{if(confirm("TOP5方式の比較履歴をすべて削除して最初からやり直しますか？")){state=newState();save();updateHome();show("home");}};
+$("songListBtn").onclick=()=>{renderSongList();show("songs");};$("songsHomeBtn").onclick=()=>{updateHome();show("home");};
 $("groupFilter").onchange=renderSongList;$("searchSongs").oninput=renderSongList;
-$("downloadRankingBtn").onclick=()=>{const r=[...state.songs].sort((a,b)=>b.theta-a.theta);const lines=[["順位","楽曲名","グループ","スコア","比較登場回数","収録作品"],...r.map((s,i)=>[i+1,s.song_title,s.group,(1000+s.theta*100).toFixed(1),s.appearances,s.release_title])];download("sakamichi_ranking_2026.csv","\ufeff"+lines.map(row=>row.map(csvEscape).join(",")).join("\r\n"),"text/csv;charset=utf-8");};
-state=load();
-if(done()){renderRanking();show("done");}else{updateHome();show("home");}
-try{
-  const testKey="__sakamichi_storage_test__";
-  window.localStorage.setItem(testKey,"1");
-  window.localStorage.removeItem(testKey);
-}catch(e){
-  const msg=document.createElement("p");
-  msg.className="note";
-  msg.textContent="このブラウザでは一時保存が制限されています。比較はできますが、画面を閉じる前に「進捗をバックアップ」を押してください。";
-  $("home").appendChild(msg);
-}
+$("downloadRankingBtn").onclick=()=>{const r=rankSongs(state.songs.filter(s=>state.finalists.includes(s.song_id))).slice(0,5);const lines=[["順位","楽曲名","グループ","推定スコア","比較登場回数","収録作品"],...r.map((s,i)=>[i+1,s.song_title,s.group,(1000+s.theta*100).toFixed(1),s.appearances,s.release_title])];download("sakamichi_top5_2026.csv","\ufeff"+lines.map(row=>row.map(csvEscape).join(",")).join("\r\n"),"text/csv;charset=utf-8");};
+state=load();if(state.completed){renderRanking();show("done");}else{updateHome();show("home");}
+
 </script>
 </body>
 </html>
